@@ -12,8 +12,12 @@ from io import BytesIO
 
     possible function algorithm:
 
-    if 2 points are close enough, calculate their slope, and return a linear function
-    using that slope
+    to remove redundant lines:
+    while true
+        check next pair of points
+        if the slope is the same, add their last x position to the x domain, and last y position to the y domain, then delete those pair of points.
+        if the slope is different, break
+        
 """
 
 def generate_equations(contours):
