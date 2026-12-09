@@ -25,8 +25,9 @@ def generate_equations(contours):
         for j in range(len(contour)-1):
            z+=1            
            if contour[j+1][0] == contour[j][0]:
-               if z %5==0:
-                    equations.append("x = " + str(contour[j][0]))
+               if z %2==0:
+                    pass
+                    # equations.append("x = " + str(contour[j][0]))
                continue
            m=(contour[j+1][1] - contour[j][1])/ (contour[j+1][0]-contour[j][0]) # slope calculation
            
@@ -42,8 +43,8 @@ def generate_equations(contours):
            
            domain = (x_min, x_max)
            y_range = (y_min, y_max)
-           equation="y=" +str(m)+ "x + " + str(b) + ' {'+ str(domain[0]) +' <= x <='+ str(domain[1]) + '} {'+ str(y_range[0]) +' <= y <='+ str(y_range[1]) + '}'
-           if equation not in equations and z%5==0:
+           equation="y=" +str(m)+ "x + " + str(b) + ' \left\{'+ str(domain[0]) +' <= x <='+ str(domain[1]) + r'\right\} \left\{'+ str(y_range[0]) +' <= y <='+ str(y_range[1]) + r'\right\}'
+           if equation not in equations and z%2==0:
             equations.append(equation)
     return equations
 
@@ -69,9 +70,9 @@ else:
     image_path=input("enter the path to your image: ")
     print("loading image from " + image_path)
     image = cv2.imread(image_path)
+image=cv2.flip(image, 0)
     
-print("successful. Press any key to continue")
-cv2.waitKey(0) # pauses the program until you press a key
+print("successful.")
 
 # converting the image to grayscale
 print("converting to grayscale.")
@@ -81,8 +82,6 @@ print("successfully converted to grayscale")
 # edge detection using canny
 print("detecting edges...")
 edged = cv2.Canny(grayscale,30, 150) # makes it easier to get shapes & objects
-print("successful. Press any key to continue")
-cv2.waitKey(0)
 
 # finding contours
 print("Finding contours")
@@ -93,8 +92,6 @@ print("Number of Contours Found: " +str(len(contours)))
 
 # display canny edges after contouring
 cv2.drawContours(image,contours, -1, (255,255, 255), 3) # actually draws the contours
-cv2.imshow('Contours', image)
-cv2.waitKey(0)
 
 print("Would you like to convert to linear functions?")
 
@@ -113,7 +110,7 @@ else:
     equations = generate_equations(contours)
     print("equations generated")
     filename = input("enter the name of your image: ")
-    file = open(str(filename)+'.txt', "w")
+    file = open(str(filename), "w")
     for equation in equations:
         file.write(equation + "\n")
     file.close()
