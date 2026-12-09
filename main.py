@@ -25,7 +25,7 @@ def generate_equations(contours):
         for j in range(len(contour)-1):
            z+=1            
            if contour[j+1][0] == contour[j][0]:
-               if z %500==0:
+               if z %5==0:
                     equations.append("x = " + str(contour[j][0]))
                continue
            m=(contour[j+1][1] - contour[j][1])/ (contour[j+1][0]-contour[j][0]) # slope calculation
@@ -42,8 +42,8 @@ def generate_equations(contours):
            
            domain = (x_min, x_max)
            y_range = (y_min, y_max)
-           equation="y=" +str(m)+ "x + " + str(b) + ' {'+ str(domain[0]) +' <= x <='+ str(domain[1]) + '}'
-           if equation not in equations and z%500==0:
+           equation="y=" +str(m)+ "x + " + str(b) + ' {'+ str(domain[0]) +' <= x <='+ str(domain[1]) + '} {'+ str(y_range[0]) +' <= y <='+ str(y_range[1]) + '}'
+           if equation not in equations and z%5==0:
             equations.append(equation)
     return equations
 
